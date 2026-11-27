@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Rainy75.App/Rainy75.App.csproj" />
+  <Project Path="src/Rainy75.Core/Rainy75.Core.csproj" />
+  <Project Path="tests/Rainy75.Core.Tests/Rainy75.Core.Tests.csproj" />
+  <Project Path="tests/Rainy75.Lighting.Tests/Rainy75.Lighting.Tests.csproj" />
+</Solution>

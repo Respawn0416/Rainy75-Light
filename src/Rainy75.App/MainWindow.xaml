@@ -1,0 +1,2102 @@
+<Window x:Class="Rainy75.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:ui="clr-namespace:Rainy75.App.UI"
+        Title="Rainy75" Language="zh-CN"
+        Width="1160" Height="760" MinWidth="920" MinHeight="630"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="66"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="12"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid x:Name="WindowRootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="66"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Ambient Translucent Acrylic Diffusion Layer (Light Theme Glass Refraction) -->
+        <Border Grid.RowSpan="2"
+                Background="{DynamicResource AmbientGlassLayerBrush}"
+                IsHitTestVisible="False"/>
+
+        <!-- ==================== TOP NAVIGATION & STATUS BAR ==================== -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource TitleBarBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="22,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Brand Identity -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="32" Height="32" CornerRadius="9"
+                            Background="{DynamicResource AccentSoftBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            Margin="0,0,10,0">
+                        <Grid Width="16" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Row="0" Grid.Column="0" Margin="1" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"/>
+                            <Border Grid.Row="0" Grid.Column="1" Margin="1" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Opacity="0.72"/>
+                            <Border Grid.Row="0" Grid.Column="2" Margin="1" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Opacity="0.48"/>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="1" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Opacity="0.88"/>
+                            <Border Grid.Row="1" Grid.Column="2" Margin="1" CornerRadius="1.5" Background="{DynamicResource AccentBrush}" Opacity="0.58"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Rainy75" FontSize="17" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Border CornerRadius="5" Padding="5,1" Margin="7,0,0,0"
+                                    Background="{DynamicResource SurfaceSubtleBrush}" VerticalAlignment="Center">
+                                <TextBlock x:Name="HeaderVersionBadge" Text="2.0.0 开发版" FontSize="10.5"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Typography.NumeralAlignment="Tabular"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="ConnectionText" Text="等待键盘接入" FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0"
+                                   Typography.NumeralAlignment="Tabular"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Center Floating Segmented Navigation with Spring Pill -->
+                <Border Grid.Column="1"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="{DynamicResource SegmentTrackBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="4">
+                    <Grid x:Name="NavSegmentGrid">
+                        <!-- Spring-animated sliding pill -->
+                        <Border x:Name="NavPillIndicator"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                Width="72"
+                                CornerRadius="8.5"
+                                Background="{DynamicResource SegmentPillBrush}"
+                                Effect="{DynamicResource PillShadowEffect}"
+                                IsHitTestVisible="False">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="NavPillTransform" X="0"/>
+                            </Border.RenderTransform>
+                        </Border>
+                        <StackPanel x:Name="NavButtonsPanel" Orientation="Horizontal">
+                            <RadioButton x:Name="NavKeys" Content="按键映射" GroupName="MainNav" Tag="0"
+                                         Style="{StaticResource SegmentedTabStyle}" IsChecked="True" Checked="OnNavTabChecked"/>
+                            <RadioButton x:Name="NavLighting" Content="光效控制" GroupName="MainNav" Tag="1"
+                                         Style="{StaticResource SegmentedTabStyle}" Checked="OnNavTabChecked"/>
+                            <RadioButton x:Name="NavMacros" Content="宏录制" GroupName="MainNav" Tag="2"
+                                         Style="{StaticResource SegmentedTabStyle}" Checked="OnNavTabChecked"/>
+                            <RadioButton x:Name="NavSystem" Content="性能设置" GroupName="MainNav" Tag="3"
+                                         Style="{StaticResource SegmentedTabStyle}" Checked="OnNavTabChecked"/>
+                            <RadioButton x:Name="NavProfiles" Content="配置档" GroupName="MainNav" Tag="4"
+                                         Style="{StaticResource SegmentedTabStyle}" Checked="OnNavTabChecked"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Right Controls: Device Status Pill + Refresh + Theme Toggle + Seamless Window Controls -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Border Background="{DynamicResource SurfaceSubtleBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10,5"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="StatusDot" Width="7.5" Height="7.5" Margin="0,0,7,0"
+                                     Fill="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding StatusText}" FontSize="12.5" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="DeviceStatusText"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource GhostButtonStyle}" Click="RefreshDevice"
+                            ToolTip="重新读取设备" Width="32" Height="32" Padding="0" Margin="0,0,4,0">
+                        <Path Data="M 11.5 6 A 5.5 5.5 0 1 1 9.8 2.1 M 10.5 0.5 L 10.5 3.6 L 7.4 3.6"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              Width="13" Height="13" Stretch="Uniform"/>
+                    </Button>
+
+                    <Button x:Name="ThemeToggleButton" Style="{StaticResource GhostButtonStyle}"
+                            Click="ToggleTheme" ToolTip="切换浅色 / 深色主题"
+                            Width="32" Height="32" Padding="0" Margin="0,0,8,0">
+                        <Path x:Name="ThemeIconPath"
+                              Data="M 10.5 7.2 A 4.8 4.8 0 1 1 5.8 1.5 A 3.8 3.8 0 0 0 10.5 7.2 Z"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.6" StrokeLineJoin="Round"
+                              Width="14" Height="14" Stretch="Uniform"/>
+                    </Button>
+
+                    <!-- Subtle Divider -->
+                    <Border Width="1" Height="16" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,8,0"/>
+
+                    <!-- Unified Acrylic Window Caption Buttons -->
+                    <Button Style="{StaticResource GhostButtonStyle}" Click="MinimizeWindow"
+                            ToolTip="最小化" Width="30" Height="30" Padding="0" Margin="0,0,2,0">
+                        <Path Data="M 1 5 L 11 5"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                    <Button Style="{StaticResource GhostButtonStyle}" Click="ToggleMaximizeWindow"
+                            ToolTip="最大化 / 还原" Width="30" Height="30" Padding="0" Margin="0,0,2,0">
+                        <Path x:Name="MaxRestoreIconPath" Data="M 1.5 1.5 L 9.5 1.5 L 9.5 9.5 L 1.5 9.5 Z"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.35" StrokeLineJoin="Round"
+                              Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                    <Button Style="{StaticResource GhostButtonStyle}" Click="CloseWindow"
+                            ToolTip="关闭" Width="30" Height="30" Padding="0">
+                        <Path Data="M 1.5 1.5 L 9.5 9.5 M 9.5 1.5 L 1.5 9.5"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.45" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="10" Height="10" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ==================== MAIN CONTENT STAGE ==================== -->
+        <Grid Grid.Row="1" ClipToBounds="True">
+
+            <!-- ==================== VIEW 0: KEYS (按键映射) ==================== -->
+            <ScrollViewer x:Name="ViewKeys" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="26,20,26,64" MaxWidth="1120">
+                    <!-- Section Header & Layer Switch -->
+                    <DockPanel Margin="0,0,0,14" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="MapSourceText" Text="主键层 · 等待读取设备" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button x:Name="OfflineDemoButton" Content="离线预览草稿"
+                                    Background="{DynamicResource AccentSoftBrush}"
+                                    Foreground="{DynamicResource AccentBrush}"
+                                    BorderBrush="Transparent"
+                                    Padding="11,4" MinHeight="26" FontSize="12" FontWeight="SemiBold"
+                                    Click="CreateOfflinePreviewDraft" Margin="12,0,0,0"
+                                    ToolTip="未连接键盘时也可试用所有界面与草稿编辑"/>
+                            <Button x:Name="KeyTesterToggleButton" Content="按键测试"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="11,4" MinHeight="26" FontSize="12" FontWeight="Medium"
+                                    Click="ToggleKeyTester" Margin="8,0,0,0"
+                                    ToolTip="开启后按下实体按键即可实时点亮对应键帽并统计触发次数"/>
+                            <Button x:Name="KeyTesterResetButton" Content="清空计数"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="9,4" MinHeight="26" FontSize="11.5"
+                                    Click="ResetKeyTester" Margin="4,0,0,0" Visibility="Collapsed"/>
+                            <Button x:Name="DragSwapToggleButton" Content="拖拽互换"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="10,4" MinHeight="26" FontSize="12" FontWeight="Medium"
+                                    Click="ToggleDragSwapMode" Margin="6,0,0,0"
+                                    ToolTip="开启后直接拖动任意键帽放到另一键帽上即可互换功能"/>
+                            <Button x:Name="DiffOnlyToggleButton" Content="仅看已改键"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="10,4" MinHeight="26" FontSize="12" FontWeight="Medium"
+                                    Click="ToggleKeyDiffFilter" Margin="6,0,0,0"
+                                    ToolTip="高亮显示与原厂默认不同的已修改键位"/>
+                            <Button x:Name="ExportKeymapPngButton" Content="导出键位图"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="10,4" MinHeight="26" FontSize="12" FontWeight="Medium"
+                                    Click="ExportKeymapImage" Margin="6,0,0,0"
+                                    ToolTip="将主键层与 Fn 层导出为高清 PNG 备忘卡片"/>
+                        </StackPanel>
+
+                        <Border DockPanel.Dock="Right"
+                                Background="{DynamicResource SegmentTrackBrush}"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                                CornerRadius="10" Padding="3">
+                            <Grid x:Name="LayerSegmentGrid">
+                                <Border x:Name="LayerPillIndicator" HorizontalAlignment="Left" Width="68"
+                                        CornerRadius="7.5" Background="{DynamicResource SegmentPillBrush}"
+                                        Effect="{DynamicResource PillShadowEffect}" IsHitTestVisible="False">
+                                    <Border.RenderTransform>
+                                        <TranslateTransform x:Name="LayerPillTransform" X="0"/>
+                                    </Border.RenderTransform>
+                                </Border>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="MainLayerRadio" Content="主键层" GroupName="KeyLayer"
+                                                 Style="{StaticResource SegmentedTabStyle}" Padding="14,5"
+                                                 IsChecked="True" Checked="OnLayerSegmentChanged"/>
+                                    <RadioButton x:Name="FnLayerRadio" Content="Fn 层" GroupName="KeyLayer"
+                                                 Style="{StaticResource SegmentedTabStyle}" Padding="14,5"
+                                                 Checked="OnLayerSegmentChanged"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <!-- Hidden CheckBox kept synced for clean logic compatibility -->
+                        <CheckBox x:Name="FnLayerBox" Visibility="Collapsed" Checked="KeyLayerChanged" Unchecked="KeyLayerChanged"/>
+                    </DockPanel>
+
+                    <!-- Hero Anodized Aluminum Rainy75 Chassis -->
+                    <Border HorizontalAlignment="Center"
+                            Background="{DynamicResource ChassisOuterBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="14"
+                            Margin="0,0,0,18"
+                            Effect="{DynamicResource ChassisShadowEffect}">
+                        <Border Background="{DynamicResource ChassisPlateBrush}"
+                                CornerRadius="12"
+                                Padding="8">
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                <StackPanel x:Name="KeyboardRows"/>
+                            </Viewbox>
+                        </Border>
+                    </Border>
+
+                    <!-- Selected Key Inspector Card -->
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                                    <Border x:Name="SelectedKeyChip" MinWidth="36" Height="28" CornerRadius="7"
+                                            Padding="10,0" Margin="0,0,10,0"
+                                            Background="{DynamicResource AccentSoftBrush}">
+                                        <TextBlock x:Name="SelectedKeyBadgeText" Text="—" FontWeight="SemiBold"
+                                                   FontSize="13" Foreground="{DynamicResource AccentBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="SelectedKeyText" Text="点击上方键盘中的任意按键查看或修改分配"
+                                                   FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="SelectedKeyDiffText" Text="" Style="{StaticResource CaptionTextStyle}"
+                                                   Visibility="Collapsed" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <WrapPanel VerticalAlignment="Center">
+                                    <StackPanel Margin="0,0,10,8">
+                                        <TextBlock Text="功能分类" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                        <ComboBox x:Name="KeyCategoryBox" Width="168" DisplayMemberPath="Label"
+                                                  SelectionChanged="KeyCategoryChanged"/>
+                                    </StackPanel>
+
+                                    <StackPanel x:Name="KeyActionPanel" Margin="0,0,10,8">
+                                        <TextBlock Text="目标按键" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                        <ComboBox x:Name="KeyActionBox" Width="190" DisplayMemberPath="Label"
+                                                  SelectionChanged="KeyActionChanged"/>
+                                    </StackPanel>
+
+                                    <StackPanel x:Name="FireOptions" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,10,8">
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="连发间隔 (ms)" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <TextBox x:Name="FireIntervalBox" Text="50" Width="88" MaxLength="3"
+                                                     TextChanged="FireOptionsChanged"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="连发次数" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <TextBox x:Name="FireRepeatBox" Text="2" Width="76" MaxLength="3"
+                                                     TextChanged="FireOptionsChanged"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,10,8">
+                                        <TextBlock Text="十六进制键值" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBox x:Name="KeyCodeBox" Width="108" MaxLength="8"
+                                                     ToolTip="六位十六进制原厂分配值"/>
+                                            <Button x:Name="RecordShortcutButton" Content="录制快捷键"
+                                                    Click="ToggleShortcutCapture" Margin="8,0,0,0" Padding="11,6"
+                                                    ToolTip="按下任意组合键（如 Ctrl+Shift+S）自动生成键值"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button x:Name="RestoreKeyButton" Content="恢复出厂" Click="RestoreDraftKey"
+                                        Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="ChangeKeyButton" Content="暂存改键" Click="ChangeDraftKey"
+                                        Margin="0,0,8,0" IsEnabled="False"/>
+                                <Button x:Name="ApplyKeysButton" Content="写入键盘" Style="{StaticResource PrimaryButtonStyle}"
+                                        Click="ApplyKeys" IsEnabled="False" ToolTip="将暂存的主键层与 Fn 层写入 Rainy75"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== VIEW 1: UNIFIED HIERARCHICAL LIGHTING STUDIO (光效控制 · 单页层级重构) ==================== -->
+            <ScrollViewer x:Name="ViewLighting" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="26,18,26,64" MaxWidth="1120">
+                    <!-- Top Header: Live Mode Status + Global Realtime Stop -->
+                    <DockPanel Margin="0,0,0,12" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <TextBlock x:Name="LiveLightingText" Text="板载灯效实时预览" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="LightingText" Text="所有灯效统一收拢于本页：左侧按上级分类与下级模式切换，上方画布与实体键盘同步发光"
+                                       Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="10,5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="RealtimeIndicatorDot" Width="7.5" Height="7.5"
+                                             Fill="{DynamicResource TextTertiaryBrush}" Margin="0,0,7,0"/>
+                                    <TextBlock x:Name="RealtimeStateLabel" Text="实时引擎待机中" FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </Border>
+                            <Button x:Name="StopRealtimeButton" Content="停止实时灯光" Style="{StaticResource DangerButtonStyle}"
+                                    Padding="12,5" MinHeight="30" FontSize="12" Click="StopRealtime" IsEnabled="False"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Hero Live RGB Rainy75 Chassis (Live-synced with board preview, custom brush, or 30fps realtime engine) -->
+                    <Border HorizontalAlignment="Center"
+                            Background="{DynamicResource ChassisOuterBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="13"
+                            Margin="0,0,0,16"
+                            Effect="{DynamicResource ChassisShadowEffect}">
+                        <Border Background="{DynamicResource ChassisPlateBrush}"
+                                CornerRadius="12"
+                                Padding="8">
+                            <Grid>
+                                <!-- Animated board preview / Live 30fps realtime mirror -->
+                                <Viewbox x:Name="PreviewKeyboardHost" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                    <StackPanel x:Name="PreviewKeyboardRows"/>
+                                </Viewbox>
+                                <!-- Per-Key Custom RGB Painting Canvas -->
+                                <Viewbox x:Name="CustomKeyboardHost" Visibility="Collapsed" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                                    <StackPanel x:Name="LedKeyboardRows"/>
+                                </Viewbox>
+                            </Grid>
+                        </Border>
+                    </Border>
+
+                    <!-- Main Two-Column Single-Page Hierarchical Lighting Workspace -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="264"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- LEFT: Parent -> Child Hierarchical Lighting Menu -->
+                        <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="12,14" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="灯效目录 · 上下级菜单" Style="{StaticResource CaptionTextStyle}"
+                                           FontWeight="SemiBold" Margin="8,0,0,10"/>
+
+                                <!-- Parent 1: Hardware Onboard -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="免常驻" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="硬件板载" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafBoardDynamic" GroupName="LightingLeaf" Tag="BoardDynamic"
+                                                     Style="{StaticResource LightingLeafRadioStyle}" IsChecked="True"
+                                                     Checked="OnLightingLeafSelected">
+                                            <TextBlock Text="板载动态与常亮（20 种）"/>
+                                        </RadioButton>
+                                        <RadioButton x:Name="LeafBoardCustom" GroupName="LightingLeaf" Tag="BoardCustom"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <TextBlock Text="单键自定义画板"/>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!-- Parent 2: Audio Visualizer -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="WASAPI" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="音频律动" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafAudioMeter" GroupName="LightingLeaf" Tag="AudioMeter"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotAudioMeter" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="顶排音量检测条"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                        <RadioButton x:Name="LeafAudioFft" GroupName="LightingLeaf" Tag="AudioFft"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotAudioFft" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="FFT 多频段音乐频谱"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!-- Parent 3: Screen Ambilight -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="多屏取色" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="屏幕联动" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafScreenSync" GroupName="LightingLeaf" Tag="ScreenSync"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotScreenSync" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="如影随行 · 屏幕取色"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!-- Parent 4: Interactive Global Typing -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="全局响应" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="全系统打字互动" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafInteractive" GroupName="LightingLeaf" Tag="Interactive"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotInteractive" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="水波纹 / 激光 / 逐键热能"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!-- Parent 5: Desktop Status Dashboard -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="生产力" FontSize="10.5"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="桌面状态仪表盘" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafDashboard" GroupName="LightingLeaf" Tag="Dashboard"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotDashboard" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="CPU·内存 / 输入法 / 番茄钟"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!-- Parent 6: Multi-Layer Compositor -->
+                                <Expander Style="{StaticResource LightingGroupExpanderStyle}" IsExpanded="True" Margin="0">
+                                    <Expander.Header>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="自由混叠" FontSize="10.5"
+                                                       Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            <TextBlock Text="多图层灯效合成" FontSize="13" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <RadioButton x:Name="LeafComposite" GroupName="LightingLeaf" Tag="Composite"
+                                                     Style="{StaticResource LightingLeafRadioStyle}"
+                                                     Checked="OnLightingLeafSelected">
+                                            <DockPanel>
+                                                <Ellipse x:Name="RunDotComposite" DockPanel.Dock="Right" Width="6.5" Height="6.5"
+                                                         Fill="{DynamicResource SuccessBrush}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock Text="底层 + 顶排 + 状态叠加"/>
+                                            </DockPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- RIGHT: Context-Aware Parameter Inspector for the Selected Child Mode -->
+                        <Grid Grid.Column="2" VerticalAlignment="Top">
+
+                            <!-- LEAF 1: Board Dynamic & Solid (20 Modes) -->
+                            <Border x:Name="PanelBoardDynamic" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,14">
+                                        <Border x:Name="ColorSwatch" DockPanel.Dock="Right" Width="46" Height="24"
+                                                CornerRadius="7" Background="#00B4FF"
+                                                BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"/>
+                                        <StackPanel>
+                                            <TextBlock Text="硬件板载 · 动态与常亮模式" Style="{StaticResource SectionTitleStyle}"/>
+                                            <TextBlock Text="写入键盘板载存储后，即使退出驱动也能独立运行" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="板载灯效 (20 种)" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="LightingModeBox" DisplayMemberPath="Label" SelectedValuePath="Id"
+                                                      SelectionChanged="BoardModeChanged"/>
+                                        </StackPanel>
+                                        <StackPanel x:Name="BoardGroupPanel" Grid.Column="1" Margin="10,0,0,0" Visibility="Collapsed">
+                                            <TextBlock Text="灯光分组" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="BoardGroupBox" Width="108" SelectionChanged="OnPreviewParamChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="52"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="亮度" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <Slider x:Name="BrightnessSlider" Grid.Column="1" Minimum="0" Maximum="4" Value="4"
+                                                TickFrequency="1" ValueChanged="OnBrightnessSliderChanged"/>
+                                        <TextBlock x:Name="BrightnessValueText" Grid.Column="2" Text="4 档" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
+                                        <ComboBox x:Name="BrightnessBox" Visibility="Collapsed"/>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="52"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="速度" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <Slider x:Name="SpeedSlider" Grid.Column="1" Minimum="0" Maximum="4" Value="2"
+                                                TickFrequency="1" ValueChanged="OnSpeedSliderChanged"/>
+                                        <TextBlock x:Name="SpeedValueText" Grid.Column="2" Text="2 档" HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/>
+                                        <ComboBox x:Name="SpeedBox" Visibility="Collapsed"/>
+                                    </Grid>
+
+                                    <WrapPanel Margin="0,0,0,14">
+                                        <CheckBox x:Name="MulticolorBox" Content="彩色流光" Margin="0,0,24,4"
+                                                  Checked="OnPreviewParamChanged" Unchecked="OnPreviewParamChanged"/>
+                                        <CheckBox x:Name="RightToLeftBox" Content="从右到左" Margin="0,0,0,4"
+                                                  Checked="OnPreviewParamChanged" Unchecked="OnPreviewParamChanged"/>
+                                    </WrapPanel>
+
+                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,14"/>
+                                    <TextBlock Text="主题色彩" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                    <WrapPanel x:Name="BoardColorSwatches" Margin="0,0,0,12"/>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="色相" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                                        <Slider x:Name="BoardHueSlider" Grid.Column="1" Style="{StaticResource HueSliderStyle}"
+                                                Value="198" ValueChanged="OnBoardHueChanged"/>
+                                    </Grid>
+
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button x:Name="ChangeColorButton" Content="暂存草稿" Click="ChangeDraftColor"
+                                                    Margin="0,0,8,0" IsEnabled="False"/>
+                                            <Button x:Name="ApplyLightingButton" Content="写入键盘" Style="{StaticResource PrimaryButtonStyle}"
+                                                    Click="ApplyLighting" IsEnabled="False"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <ui:ColorPickerButton x:Name="BoardColorPicker" Margin="0,0,8,0" ColorChanged="OnBoardPickerColorChanged"/>
+                                            <TextBox x:Name="ColorBox" Width="100" MaxLength="7" Text="#00B4FF"
+                                                     ToolTip="#RRGGBB" TextChanged="OnBoardColorTextChanged"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 2: Per-Key Custom RGB Painting -->
+                            <Border x:Name="PanelBoardCustom" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <CheckBox x:Name="BrushPaintCheckBox" DockPanel.Dock="Right" Content="拖动连涂（右键擦除）"
+                                                  FontSize="12" VerticalAlignment="Center"/>
+                                        <StackPanel>
+                                            <TextBlock x:Name="CustomSelectionText" Text="单键自定义画板 · 点击上方任意按键单独着色"
+                                                       Style="{StaticResource SectionTitleStyle}"/>
+                                            <TextBlock Text="支持点选着色、拖动连涂、自定义双色渐变以及游戏分区模板" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <WrapPanel x:Name="CustomColorSwatches" Margin="0,0,0,12"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                                        <ui:ColorPickerButton x:Name="CustomColorPicker" Compact="True" Margin="0,0,8,0" ColorChanged="OnCustomPickerColorChanged"/>
+                                        <Border x:Name="CustomColorSwatchPreview" Visibility="Collapsed"/>
+                                        <TextBox x:Name="CustomColorBox" Width="106" MaxLength="7" Text="#FFFFFF"
+                                                 ToolTip="#RRGGBB" TextChanged="OnCustomColorTextChanged"/>
+                                        <Slider x:Name="CustomHueSlider" Style="{StaticResource HueSliderStyle}"
+                                                Width="240" Margin="14,0,0,0" Value="198" ValueChanged="OnCustomHueChanged"/>
+                                    </StackPanel>
+
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <Button x:Name="StageLedButton" Content="选中键着色" Click="StageLed" Margin="0,0,8,6" IsEnabled="False"/>
+                                        <Button x:Name="ClearLedButton" Content="熄灭选中键" Click="ClearLed" Margin="0,0,8,6" IsEnabled="False"/>
+                                        <Button x:Name="StageAllLedButton" Content="全部着色" Click="StageAllLeds" Margin="0,0,8,6" IsEnabled="False"/>
+                                        <Button x:Name="ClearAllLedButton" Content="全部熄灭" Click="ClearAllLeds" Margin="0,0,8,6" IsEnabled="False"/>
+                                        <Button x:Name="ApplyCustomButton" Content="写入自定义并启用" Style="{StaticResource PrimaryButtonStyle}"
+                                                Click="ApplyCustom" Margin="0,0,0,6" IsEnabled="False"/>
+                                    </WrapPanel>
+
+                                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4,0,12"/>
+                                    <TextBlock Text="快捷渐变与分区模板" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <ui:ColorPickerButton x:Name="GradientStartPicker" ColorHex="#00B4FF" Margin="0,0,6,6" ColorChanged="OnCustomToolPickerChanged" ToolTip="点击打开色谱选择渐变起始色"/>
+                                        <TextBlock Text="→" VerticalAlignment="Center" Margin="0,0,6,6" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <ui:ColorPickerButton x:Name="GradientEndPicker" ColorHex="#BF5AF2" Margin="0,0,8,6" ColorChanged="OnCustomToolPickerChanged" ToolTip="点击打开色谱选择渐变结束色"/>
+                                        <ComboBox x:Name="GradientDirectionBox" Width="96" Margin="0,0,8,6" SelectionChanged="OnCustomToolSelectionChanged"/>
+                                        <Button x:Name="ApplyGradientButton" Content="渐变填充" Click="ApplyCustomGradient" Margin="0,0,14,6"/>
+                                        <ComboBox x:Name="ZonePresetBox" Width="136" Margin="0,0,8,6" SelectionChanged="OnCustomToolSelectionChanged"/>
+                                        <Button x:Name="ApplyZonePresetButton" Content="套用分区模板" Click="ApplyZonePreset" Margin="0,0,0,6"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 3: Audio Meter Top Bar -->
+                            <Border x:Name="PanelAudioMeter" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <ComboBox x:Name="AudioPaletteBox" Width="116" Margin="0,0,6,0"
+                                                      SelectionChanged="OnAudioPaletteChanged" ToolTip="音量条配色"/>
+                                            <ComboBox x:Name="AudioGroupBox" Width="84"
+                                                      SelectionChanged="AudioGroupChanged" ToolTip="声音律动分组"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="音频律动 · 顶排音量检测条" Style="{StaticResource SectionTitleStyle}"/>
+                                            <TextBlock Text="顶排跟随系统音量跳动，下方字母区可叠加板载基础灯效" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <!-- Audio Output Device Selector -->
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="监听音频设备" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <ComboBox x:Name="AudioDeviceBox" Grid.Column="1" DisplayMemberPath="Name" SelectionChanged="OnAudioDeviceChanged"/>
+                                        <Button Grid.Column="2" Content="刷新" Style="{StaticResource GhostButtonStyle}"
+                                                Padding="10,4" MinHeight="30" Margin="6,0,0,0" Click="RefreshAudioDevices"/>
+                                    </Grid>
+
+                                    <!-- Custom 3-Stop Gradient Row (shown when Custom palette is selected) -->
+                                    <Border x:Name="CustomAudioGradientPanel" Visibility="Collapsed" Style="{StaticResource SubtleCardBorderStyle}" Padding="12,8" Margin="0,0,0,12">
+                                        <WrapPanel VerticalAlignment="Center">
+                                            <TextBlock Text="自定义三段渐变" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <TextBlock Text="低" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <ui:ColorPickerButton x:Name="CustomGradLowPicker" ColorHex="#00D2FF" Margin="0,0,10,0" ColorChanged="OnCustomGradientPickerChanged"/>
+                                            <TextBlock Text="中" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <ui:ColorPickerButton x:Name="CustomGradMidPicker" ColorHex="#7C4DFF" Margin="0,0,10,0" ColorChanged="OnCustomGradientPickerChanged"/>
+                                            <TextBlock Text="高" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                            <ui:ColorPickerButton x:Name="CustomGradHighPicker" ColorHex="#FF2A85" ColorChanged="OnCustomGradientPickerChanged"/>
+                                        </WrapPanel>
+                                    </Border>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="采样灵敏度" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,2"/>
+                                            <Slider x:Name="AudioSensitivity" Minimum="12" Maximum="90" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                                            <TextBlock x:Name="AudioSensitivityText" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="回落时间" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,2"/>
+                                            <Slider x:Name="AudioRelease" Minimum="0" Maximum="2000" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                                            <TextBlock x:Name="AudioReleaseText" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="波形振幅" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,2"/>
+                                            <Slider x:Name="AudioGain" Minimum="-24" Maximum="36" TickFrequency="0.5" IsSnapToTickEnabled="True"/>
+                                            <TextBlock x:Name="AudioGainText" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Expander Header="高级调校（上升响应 / 峰值停留 / 动态对比度 / 顶排亮度）"
+                                              Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,10">
+                                        <Grid Margin="0,8,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="上升响应" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="AudioAttackText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="25 ms"/>
+                                                </Grid>
+                                                <Slider x:Name="AudioAttackSlider" Minimum="0" Maximum="500" Value="25" TickFrequency="5" ValueChanged="OnAudioAdvancedChanged"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="峰值停留" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="AudioPeakHoldText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="75 ms"/>
+                                                </Grid>
+                                                <Slider x:Name="AudioPeakHoldSlider" Minimum="0" Maximum="1500" Value="75" TickFrequency="25" ValueChanged="OnAudioAdvancedChanged"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="动态对比度" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="AudioDynamicsText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="155%"/>
+                                                </Grid>
+                                                <Slider x:Name="AudioDynamicsSlider" Minimum="100" Maximum="220" Value="155" TickFrequency="5" ValueChanged="OnAudioAdvancedChanged"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="2">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="顶排独立亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="AudioMeterBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                                </Grid>
+                                                <Slider x:Name="AudioMeterBrightSlider" Minimum="0" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnAudioAdvancedChanged"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Expander>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="150"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="音频条底色与亮度" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <DockPanel>
+                                                <ui:ColorPickerButton x:Name="IdleColorPicker" ColorHex="#FFFFFF" Margin="0,0,8,0" ColorChanged="OnIdlePickerColorChanged"/>
+                                                <TextBlock DockPanel.Dock="Right" x:Name="IdleBrightnessText" Width="40" TextAlignment="Right" VerticalAlignment="Center"/>
+                                                <Slider x:Name="IdleBrightnessSlider" Margin="4,0,4,0" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                                            </DockPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="下方灯效" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="RealtimeLowerModeBox" DisplayMemberPath="Label" SelectedValuePath="Id"
+                                                      Template="{StaticResource InlineLightingModeTemplate}"
+                                                      SelectionChanged="RealtimeLowerModeChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Button x:Name="StartAudioButton" Content="启动 / 切换声音律动" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartAudio" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 4: FFT Multi-Band Spectrum -->
+                            <Border x:Name="PanelAudioFft" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="音频律动 · FFT 多频段音乐频谱" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Text="512 点实时 FFT 将 15 列按键化作低频→中频→高频均衡器柱或低音中心脉冲"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,14"/>
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="频谱形态" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="FftStyleBox" SelectionChanged="OnFftControlChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="色彩方案（含自定义渐变）" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="FftPaletteBox" SelectionChanged="OnFftControlChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="14"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="频谱灵敏度" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="FftSensText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="65"/>
+                                            </Grid>
+                                            <Slider x:Name="FftSensSlider" Minimum="15" Maximum="150" Value="65" TickFrequency="5" ValueChanged="OnFftControlChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="频谱亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="FftBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                            </Grid>
+                                            <Slider x:Name="FftBrightSlider" Minimum="10" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnFftControlChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock Text="提示：监听音频设备与自定义渐变色带和「顶排音量检测条」共享设置。"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,14"/>
+
+                                    <Button x:Name="StartFftButton" Content="启动 / 切换 FFT 频谱" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartFftSpectrum" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 5: Screen Ambilight (Multi-Monitor + Visual Draggable Crop + Contrast/Hue) -->
+                            <Border x:Name="PanelScreenSync" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="屏幕联动 · 如影随行屏幕取色" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Text="支持多显示器切换、可视化拖拽框选取色区域以及 LED 色相/对比度深度微调"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,12"/>
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.2*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="采集显示器" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="ScreenMonitorBox" DisplayMemberPath="Label" SelectionChanged="OnScreenMonitorChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="取色模式" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="ScreenModeBox" SelectionChanged="OnScreenOptionsChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="快速裁切预设" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="ScreenCropBox" SelectionChanged="OnScreenOptionsChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Visual Draggable Screen Crop Canvas -->
+                                    <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="12,10" Margin="0,0,0,12">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="260"/>
+                                                <ColumnDefinition Width="16"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="256" Height="144" CornerRadius="8" ClipToBounds="True"
+                                                    Background="#141924" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
+                                                <Canvas x:Name="ScreenCropCanvas" Width="256" Height="144" Cursor="Cross"
+                                                        MouseLeftButtonDown="OnScreenCropMouseDown"
+                                                        MouseMove="OnScreenCropMouseMove"
+                                                        MouseLeftButtonUp="OnScreenCropMouseUp">
+                                                    <Image x:Name="ScreenPreviewImage" Width="256" Height="144" Stretch="Fill" Opacity="0.88" IsHitTestVisible="False"/>
+                                                    <Border x:Name="ScreenCropRectBorder"
+                                                            Canvas.Left="0" Canvas.Top="0" Width="256" Height="144"
+                                                            BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2"
+                                                            Background="#280071E3" IsHitTestVisible="False"/>
+                                                </Canvas>
+                                            </Border>
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                <TextBlock Text="可视化拖拽框选区域" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                                <TextBlock Text="在左侧屏幕缩略图上直接按住鼠标拖动，即可自由框选仅同步画面局部（如游戏技能栏、电影画面区）。"
+                                                           Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                <TextBlock x:Name="ScreenCropBoundsText" Text="当前范围：左 0% · 上 0% · 右 100% · 下 100%"
+                                                           FontSize="12" FontWeight="Medium" Foreground="{DynamicResource AccentBrush}"
+                                                           Typography.NumeralAlignment="Tabular" Margin="0,0,0,8"/>
+                                                <WrapPanel>
+                                                    <Button Content="刷新屏幕截图" Style="{StaticResource GhostButtonStyle}"
+                                                            Padding="10,4" MinHeight="26" FontSize="12" Click="RefreshScreenPreview" Margin="0,0,6,0"/>
+                                                    <Button Content="重置全屏" Style="{StaticResource GhostButtonStyle}"
+                                                            Padding="10,4" MinHeight="26" FontSize="12" Click="ResetScreenCrop"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                            <Slider x:Name="ScreenBrightSlider" Minimum="10" Maximum="200" Value="100" TickFrequency="10" ValueChanged="OnScreenOptionsChanged"/>
+                                            <TextBlock x:Name="ScreenBrightText" Text="100%" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="饱和度" Style="{StaticResource CaptionTextStyle}"/>
+                                            <Slider x:Name="ScreenSatSlider" Minimum="0" Maximum="200" Value="150" TickFrequency="10" ValueChanged="OnScreenOptionsChanged"/>
+                                            <TextBlock x:Name="ScreenSatText" Text="150%" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="平滑过渡" Style="{StaticResource CaptionTextStyle}"/>
+                                            <Slider x:Name="ScreenSmoothSlider" Minimum="0" Maximum="500" Value="85" TickFrequency="15" ValueChanged="OnScreenOptionsChanged"/>
+                                            <TextBlock x:Name="ScreenSmoothText" Text="85 ms" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="色相偏向（白底剥离）" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="ScreenHueBoostText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="58%"/>
+                                            </Grid>
+                                            <Slider x:Name="ScreenHueBoostSlider" Minimum="0" Maximum="100" Value="58" TickFrequency="2" ValueChanged="OnScreenEnhanceChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="LED 对比度增强" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="ScreenContrastText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="138%"/>
+                                            </Grid>
+                                            <Slider x:Name="ScreenContrastSlider" Minimum="100" Maximum="220" Value="138" TickFrequency="4" ValueChanged="OnScreenEnhanceChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Button x:Name="StartScreenButton" Content="启动 / 切换如影随行" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartScreen" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 6: Global Interactive Typing (Ripple, Laser Cross, Per-Key Thermal with Slow Recovery) -->
+                            <Border x:Name="PanelInteractive" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="全系统打字互动光效" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Text="无需停留在驱动窗口，打字或游戏时全局实时响应；逐键热能模式在按键停用后会缓慢冷却恢复至底色"
+                                               Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,2,0,14"/>
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.2*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="互动模式" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ComboBox x:Name="InteractiveStyleBox" SelectionChanged="OnInteractiveChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="静息底色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ui:ColorPickerButton x:Name="InteractiveBasePicker" ColorHex="#102238" ColorChanged="OnInteractivePickerChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="触发高亮色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,4"/>
+                                            <ui:ColorPickerButton x:Name="InteractiveAccentPicker" ColorHex="#00D4FF" ColorChanged="OnInteractivePickerChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <CheckBox x:Name="InteractiveRainbowBox" Content="水波纹 / 激光使用彩虹随机色" IsChecked="True"
+                                              Margin="0,0,0,12" Checked="OnInteractiveChanged" Unchecked="OnInteractiveChanged"/>
+
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="12"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="扩散速度" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="InteractiveSpeedText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                            </Grid>
+                                            <Slider x:Name="InteractiveSpeedSlider" Minimum="30" Maximum="220" Value="100" TickFrequency="10" ValueChanged="OnInteractiveChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="波纹/激光衰减" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="InteractiveDecayText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="900 ms"/>
+                                            </Grid>
+                                            <Slider x:Name="InteractiveDecaySlider" Minimum="250" Maximum="2500" Value="900" TickFrequency="50" ValueChanged="OnInteractiveChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="逐键热能缓慢冷却恢复" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="InteractiveCooldownText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="6 秒"/>
+                                            </Grid>
+                                            <Slider x:Name="InteractiveCooldownSlider" Minimum="2" Maximum="20" Value="6" TickFrequency="1" ValueChanged="OnInteractiveChanged"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="整体亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                <TextBlock x:Name="InteractiveBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                            </Grid>
+                                            <Slider x:Name="InteractiveBrightSlider" Minimum="10" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnInteractiveChanged"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Button x:Name="StartInteractiveButton" Content="启动 / 切换全系统互动光效" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartInteractiveLighting" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 7: Desktop Status Dashboard -->
+                            <Border x:Name="PanelDashboard" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,12">
+                                        <ComboBox x:Name="DashboardMetricBox" DockPanel.Dock="Right" Width="126"
+                                                  SelectionChanged="OnDashboardOptionChanged" VerticalAlignment="Center" ToolTip="F1-F12 顶排监控指标"/>
+                                        <StackPanel>
+                                            <TextBlock Text="桌面状态仪表盘" Style="{StaticResource SectionTitleStyle}"/>
+                                            <TextBlock Text="将键盘变为输入法指示灯、CPU/内存灯条、番茄钟与敲击热力图（与多图层合成器共享所有设置）"
+                                                       Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <WrapPanel Margin="0,0,0,10">
+                                        <CheckBox x:Name="ImeIndicatorBox" Content="中英文输入法指示" IsChecked="True" Margin="0,0,18,6"
+                                                  Checked="OnDashboardOptionChanged" Unchecked="OnDashboardOptionChanged"/>
+                                        <CheckBox x:Name="CapsIndicatorBox" Content="Caps Lock 指示" IsChecked="True" Margin="0,0,18,6"
+                                                  Checked="OnDashboardOptionChanged" Unchecked="OnDashboardOptionChanged"/>
+                                        <CheckBox x:Name="HeatmapModeBox" Content="敲击热力图底色" Margin="0,0,10,6"
+                                                  Checked="OnDashboardOptionChanged" Unchecked="OnDashboardOptionChanged"/>
+                                        <Button Content="重置热力图" Style="{StaticResource GhostButtonStyle}" FontSize="11.5"
+                                                Padding="8,3" MinHeight="24" Click="ResetHeatmap" Margin="0,0,0,6"/>
+                                    </WrapPanel>
+
+                                    <!-- Customizable Indicator Colors & Behavior (shared live with Compositor Layer 3) -->
+                                    <Expander Header="自定义输入法 / Caps Lock / 低电量指示灯与热力图底色"
+                                              Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,12">
+                                        <StackPanel Margin="0,8,0,0">
+                                            <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                <TextBlock Text="中文颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                <ui:ColorPickerButton x:Name="DashImeCnPicker" ColorHex="#30B2FF" Margin="0,0,12,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                <TextBlock Text="英文颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                <ui:ColorPickerButton x:Name="DashImeEnPicker" ColorHex="#E0E8F5" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                <CheckBox x:Name="DashImeEnTransBox" Content="英文不覆盖" FontSize="12" Margin="0,0,10,4"
+                                                          Checked="OnIndicatorOptionChanged" Unchecked="OnIndicatorOptionChanged"/>
+                                                <ComboBox x:Name="DashImeKeyBox" Width="96" Margin="0,0,0,4" SelectionChanged="OnIndicatorOptionChanged"/>
+                                            </WrapPanel>
+                                            <WrapPanel VerticalAlignment="Center" Margin="0,0,0,6">
+                                                <TextBlock Text="Caps 颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                <ui:ColorPickerButton x:Name="DashCapsPicker" ColorHex="#FFA20C" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                <CheckBox x:Name="DashCapsBreathBox" Content="Caps 呼吸闪烁" FontSize="12" Margin="0,0,14,4"
+                                                          Checked="OnIndicatorOptionChanged" Unchecked="OnIndicatorOptionChanged"/>
+                                                <TextBlock Text="低电量颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                <ui:ColorPickerButton x:Name="DashLowBatPicker" ColorHex="#FF4800" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                <TextBlock Text="热力空键色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                <ui:ColorPickerButton x:Name="DashHeatmapIdlePicker" ColorHex="#16243A" Margin="0,0,0,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Expander>
+
+                                    <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="12,9" Margin="0,0,0,14">
+                                        <DockPanel>
+                                            <Button x:Name="PomodoroToggleButton" DockPanel.Dock="Right" Content="开始专注"
+                                                    Padding="12,4" MinHeight="28" FontSize="12" Click="TogglePomodoro"/>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="番茄钟专注" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBox x:Name="PomodoroMinutesBox" Text="25" Width="54" MinHeight="26" Padding="6,2" MaxLength="3" TextChanged="OnPomodoroMinutesChanged" ToolTip="专注分钟数"/>
+                                                <TextBlock Text="分钟" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="5,0,12,0"/>
+                                                <TextBlock x:Name="PomodoroStatusText" Text="未开始" Style="{StaticResource CaptionTextStyle}"
+                                                           VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+
+                                    <Button x:Name="StartDashboardButton" Content="启动 / 切换仪表盘灯效" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartDashboardLighting" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- LEAF 8: Multi-Layer Lighting Compositor (Full 7-Base + 20 Board Modes + Synced Layer 2 + Custom Layer 3) -->
+                            <Border x:Name="PanelComposite" Visibility="Collapsed" Style="{StaticResource CardBorderStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="多图层灯效合成器（自由混叠）" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Text="底层支持全部 7 类灯效与 20 种板载模式分别选取；顶排与指示灯在当页即可调参，且与各独立模式页完全双向同步"
+                                               Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,2,0,12"/>
+
+                                    <!-- LAYER 1: BASE SELECTOR + DYNAMIC SUB-PANEL -->
+                                    <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="12,10" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="12"/>
+                                                    <ColumnDefinition x:Name="CompBaseSubCol" Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="底层画面 (Layer 1 · 7 大类)" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="2,0,0,4"/>
+                                                    <ComboBox x:Name="CompBaseBox" SelectionChanged="OnCompBaseSelected"/>
+                                                </StackPanel>
+                                                <StackPanel x:Name="CompBoardModeHost" Grid.Column="2" Visibility="Collapsed">
+                                                    <TextBlock Text="板载具体模式 (全部 20 种可选)" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="2,0,0,4"/>
+                                                    <ComboBox x:Name="CompBoardModeBox" DisplayMemberPath="Label" SelectedValuePath="Id"
+                                                              SelectionChanged="OnCompBoardModeChanged"/>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Base 0: Ambient Gradient -->
+                                            <StackPanel x:Name="CompBasePanel_0">
+                                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <StackPanel Margin="0,0,12,4">
+                                                        <TextBlock Text="渐变起色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompGradStartPicker" ColorHex="#0A3466" ColorChanged="OnCompGradientPickerChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,12,4">
+                                                        <TextBlock Text="渐变终色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompGradEndPicker" ColorHex="#3D186B" ColorChanged="OnCompGradientPickerChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,0,4">
+                                                        <TextBlock Text="渐变方向" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompGradDirBox" Width="106" SelectionChanged="OnCompAmbientParamChanged"/>
+                                                    </StackPanel>
+                                                </WrapPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="呼吸速度" Style="{StaticResource CaptionTextStyle}"/>
+                                                            <TextBlock x:Name="CompBreathSpeedText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                                        </Grid>
+                                                        <Slider x:Name="CompBreathSpeedSlider" Minimum="0" Maximum="200" Value="100" TickFrequency="10" ValueChanged="OnCompAmbientSliderChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="底层亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                            <TextBlock x:Name="CompBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="85%"/>
+                                                        </Grid>
+                                                        <Slider x:Name="CompBrightSlider" Minimum="10" Maximum="100" Value="85" TickFrequency="5" ValueChanged="OnCompAmbientSliderChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Base 1: Hardware Board 20 Modes -->
+                                            <StackPanel x:Name="CompBasePanel_1" Visibility="Collapsed">
+                                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <StackPanel Margin="0,0,12,4">
+                                                        <TextBlock Text="主题色彩" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompBoardColorPicker" ColorHex="#00B4FF" ColorChanged="OnCompBoardColorChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel x:Name="CompBoardGroupPanel" Visibility="Collapsed" Margin="0,0,12,4">
+                                                        <TextBlock Text="灯光分组" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompBoardGroupBox" Width="96" SelectionChanged="OnCompBoardParamChanged"/>
+                                                    </StackPanel>
+                                                    <CheckBox x:Name="CompBoardMultiBox" Content="彩色流光" VerticalAlignment="Bottom" Margin="4,0,16,8"
+                                                              Checked="OnCompBoardParamChanged" Unchecked="OnCompBoardParamChanged"/>
+                                                    <CheckBox x:Name="CompBoardRtlBox" Content="从右到左" VerticalAlignment="Bottom" Margin="0,0,12,8"
+                                                              Checked="OnCompBoardParamChanged" Unchecked="OnCompBoardParamChanged"/>
+                                                    <Button x:Name="CompJumpCustomBtn" Content="去编辑单键颜色 →" Style="{StaticResource GhostButtonStyle}"
+                                                            Visibility="Collapsed" FontSize="11.5" Padding="8,4" MinHeight="26" Click="JumpToCustomLeaf"/>
+                                                </WrapPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="12"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="板载亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                            <TextBlock x:Name="CompBoardBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="4 档"/>
+                                                        </Grid>
+                                                        <Slider x:Name="CompBoardBrightSlider" Minimum="0" Maximum="4" Value="4" TickFrequency="1" ValueChanged="OnCompBoardParamChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="动画速度" Style="{StaticResource CaptionTextStyle}"/>
+                                                            <TextBlock x:Name="CompBoardSpeedText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="2 档"/>
+                                                        </Grid>
+                                                        <Slider x:Name="CompBoardSpeedSlider" Minimum="0" Maximum="4" Value="2" TickFrequency="1" ValueChanged="OnCompBoardParamChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Base 2: Custom Per-Key -->
+                                            <StackPanel x:Name="CompBasePanel_2" Visibility="Collapsed">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="自定义单键底层亮度（点击右下可快速渐变填色或跳转逐键画板）" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="CompCustomBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="85%"/>
+                                                </Grid>
+                                                <Slider x:Name="CompCustomBrightSlider" Minimum="10" Maximum="100" Value="85" TickFrequency="5" Margin="0,0,0,8" ValueChanged="OnCompAmbientSliderChanged"/>
+                                                <WrapPanel VerticalAlignment="Center">
+                                                    <ui:ColorPickerButton x:Name="CompCustomStartPicker" ColorHex="#00B4FF" Margin="0,0,6,4" ColorChanged="OnCustomToolPickerChanged"/>
+                                                    <TextBlock Text="→" VerticalAlignment="Center" Margin="0,0,6,4" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                    <ui:ColorPickerButton x:Name="CompCustomEndPicker" ColorHex="#BF5AF2" Margin="0,0,8,4" ColorChanged="OnCustomToolPickerChanged"/>
+                                                    <Button Content="一键横向渐变填色" Padding="10,4" MinHeight="28" FontSize="12" Click="ApplyCompCustomGradient" Margin="0,0,8,4"/>
+                                                    <ComboBox x:Name="CompCustomZoneBox" Width="126" Margin="0,0,6,4" SelectionChanged="OnCustomToolSelectionChanged"/>
+                                                    <Button Content="套用模板" Padding="9,4" MinHeight="28" FontSize="12" Click="ApplyCompCustomZone" Margin="0,0,8,4"/>
+                                                    <Button Content="逐键画板 →" Style="{StaticResource GhostButtonStyle}" Padding="8,4" MinHeight="28" FontSize="12" Click="JumpToCustomLeaf" Margin="0,0,0,4"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+
+                                            <!-- Base 3: Screen Ambilight (Synced with ScreenSync) -->
+                                            <StackPanel x:Name="CompBasePanel_3" Visibility="Collapsed">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.2*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="显示器" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompScreenMonitorBox" DisplayMemberPath="Label" SelectionChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <TextBlock Text="取色模式" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompScreenModeBox" SelectionChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <TextBlock Text="裁切预设" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompScreenCropBox" SelectionChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="饱和度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompScreenSatText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="150%"/></Grid>
+                                                        <Slider x:Name="CompScreenSatSlider" Minimum="0" Maximum="200" Value="150" TickFrequency="10" ValueChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="色相偏向" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompScreenHueText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="58%"/></Grid>
+                                                        <Slider x:Name="CompScreenHueSlider" Minimum="0" Maximum="100" Value="58" TickFrequency="2" ValueChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="对比度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompScreenContrastText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="138%"/></Grid>
+                                                        <Slider x:Name="CompScreenContrastSlider" Minimum="100" Maximum="220" Value="138" TickFrequency="4" ValueChanged="OnCompScreenSyncChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Base 4: Interactive Typing (Synced with PanelInteractive) -->
+                                            <StackPanel x:Name="CompBasePanel_4" Visibility="Collapsed">
+                                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <StackPanel Margin="0,0,10,4">
+                                                        <TextBlock Text="互动形态" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompInterStyleBox" Width="188" SelectionChanged="OnCompInterSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,10,4">
+                                                        <TextBlock Text="静息底色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompInterBasePicker" ColorHex="#102238" ColorChanged="OnCompInterPickerChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,10,4">
+                                                        <TextBlock Text="触发高亮色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompInterAccentPicker" ColorHex="#00D4FF" ColorChanged="OnCompInterPickerChanged"/>
+                                                    </StackPanel>
+                                                    <CheckBox x:Name="CompInterRainbowBox" Content="彩虹色" VerticalAlignment="Bottom" Margin="2,0,0,8"
+                                                              Checked="OnCompInterSyncChanged" Unchecked="OnCompInterSyncChanged"/>
+                                                </WrapPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="扩散速度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompInterSpeedText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/></Grid>
+                                                        <Slider x:Name="CompInterSpeedSlider" Minimum="30" Maximum="220" Value="100" TickFrequency="10" ValueChanged="OnCompInterSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="热能冷却" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompInterCoolText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="6 秒"/></Grid>
+                                                        <Slider x:Name="CompInterCoolSlider" Minimum="2" Maximum="20" Value="6" TickFrequency="1" ValueChanged="OnCompInterSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="互动亮度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompInterBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/></Grid>
+                                                        <Slider x:Name="CompInterBrightSlider" Minimum="10" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnCompInterSyncChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Base 5: FFT Spectrum (Synced with PanelAudioFft) -->
+                                            <StackPanel x:Name="CompBasePanel_5" Visibility="Collapsed">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="频谱形态" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompFftStyleBox" SelectionChanged="OnCompFftSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <TextBlock Text="色彩方案" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompFftPaletteBox" SelectionChanged="OnCompFftSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <TextBlock Text="音频输出设备" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompFftAudioDeviceBox" DisplayMemberPath="Name" SelectionChanged="OnCompAudioDeviceSyncChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="频谱灵敏度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompFftSensText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="65"/></Grid>
+                                                        <Slider x:Name="CompFftSensSlider" Minimum="15" Maximum="150" Value="65" TickFrequency="5" ValueChanged="OnCompFftSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="频谱亮度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompFftBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/></Grid>
+                                                        <Slider x:Name="CompFftBrightSlider" Minimum="10" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnCompFftSyncChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Base 6: Key Heatmap -->
+                                            <StackPanel x:Name="CompBasePanel_6" Visibility="Collapsed">
+                                                <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <StackPanel Margin="0,0,12,4">
+                                                        <TextBlock Text="未按按键底色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompHeatmapIdlePicker" ColorHex="#16243A" ColorChanged="OnIndicatorPickerChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,12,4">
+                                                        <TextBlock Text="升温色谱方案" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompHeatmapPaletteBox" Width="122" SelectionChanged="OnCompHeatmapParamChanged"/>
+                                                    </StackPanel>
+                                                    <Button Content="重置热力图计数" Style="{StaticResource GhostButtonStyle}" VerticalAlignment="Bottom"
+                                                            Padding="10,5" MinHeight="30" Margin="0,0,0,4" Click="ResetHeatmap"/>
+                                                </WrapPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="热力图底层亮度" Style="{StaticResource CaptionTextStyle}"/>
+                                                    <TextBlock x:Name="CompHeatBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="85%"/>
+                                                </Grid>
+                                                <Slider x:Name="CompHeatBrightSlider" Minimum="10" Maximum="100" Value="85" TickFrequency="5" ValueChanged="OnCompAmbientSliderChanged"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- LAYER 2: TOP OVERLAY SELECTOR + SYNCED ON-PAGE PARAMETERS -->
+                                    <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="12,10" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="12"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="顶排叠加 (Layer 2 · F1–F12 功能栏)" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="2,0,0,4"/>
+                                                    <ComboBox x:Name="CompTopBox" SelectionChanged="OnCompTopSelected"/>
+                                                </StackPanel>
+                                                <StackPanel x:Name="CompTopPaletteHost" Grid.Column="2">
+                                                    <TextBlock Text="顶排灯条配色（与独立页实时同步）" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="2,0,0,4"/>
+                                                    <ComboBox x:Name="CompPaletteBox" SelectionChanged="OnCompTopPaletteSyncChanged"/>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Top Panel: AudioMeter (synced with PanelAudioMeter) -->
+                                            <StackPanel x:Name="CompTopPanel_Audio">
+                                                <WrapPanel x:Name="CompTopCustomGradRow" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <TextBlock Text="自定义三段" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <ui:ColorPickerButton x:Name="CompTopGradLowPicker" ColorHex="#00D2FF" Margin="0,0,6,0" ColorChanged="OnCompCustomGradPickerChanged"/>
+                                                    <ui:ColorPickerButton x:Name="CompTopGradMidPicker" ColorHex="#7C4DFF" Margin="0,0,6,0" ColorChanged="OnCompCustomGradPickerChanged"/>
+                                                    <ui:ColorPickerButton x:Name="CompTopGradHighPicker" ColorHex="#FF2A85" ColorChanged="OnCompCustomGradPickerChanged"/>
+                                                </WrapPanel>
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="音频输出设备" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ComboBox x:Name="CompTopAudioDeviceBox" DisplayMemberPath="Name" SelectionChanged="OnCompAudioDeviceSyncChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
+                                                        <CheckBox x:Name="CompAudioIdleTransBox" Content="无声时透出底层画面" IsChecked="True" FontSize="12"
+                                                                  Checked="OnCompTopAudioOptionChanged" Unchecked="OnCompTopAudioOptionChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/>
+                                                        <ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="灵敏度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompAudioSensText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="-60 dB"/></Grid>
+                                                        <Slider x:Name="CompAudioSensSlider" Minimum="12" Maximum="90" Value="60" TickFrequency="1" ValueChanged="OnCompTopAudioSliderChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="回落" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompAudioRelText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="135 ms"/></Grid>
+                                                        <Slider x:Name="CompAudioRelSlider" Minimum="0" Maximum="2000" Value="135" TickFrequency="10" ValueChanged="OnCompTopAudioSliderChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="增益" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompAudioGainText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="+6 dB"/></Grid>
+                                                        <Slider x:Name="CompAudioGainSlider" Minimum="-24" Maximum="36" Value="6" TickFrequency="0.5" ValueChanged="OnCompTopAudioSliderChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="6">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="顶排亮度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompAudioBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/></Grid>
+                                                        <Slider x:Name="CompAudioBrightSlider" Minimum="0" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnCompTopAudioSliderChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Top Panel: CPU / Memory Telemetry -->
+                                            <StackPanel x:Name="CompTopPanel_Telemetry" Visibility="Collapsed">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="高负载闪烁阈值" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompTelemetryWarnText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="85%"/></Grid>
+                                                        <Slider x:Name="CompTelemetryWarnSlider" Minimum="50" Maximum="98" Value="85" TickFrequency="1" ValueChanged="OnCompTelemetryOptionChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="2">
+                                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                            <TextBlock Text="顶排监控亮度" Style="{StaticResource CaptionTextStyle}"/><TextBlock x:Name="CompTopBrightText" Grid.Column="1" Style="{StaticResource CaptionTextStyle}" Text="100%"/></Grid>
+                                                        <Slider x:Name="CompTopBrightSlider" Minimum="10" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnCompTelemetryOptionChanged"/>
+                                                    </StackPanel>
+                                                    <StackPanel Grid.Column="4">
+                                                        <TextBlock Text="高负载 Esc 警色" Style="{StaticResource CaptionTextStyle}" Margin="2,0,0,3"/>
+                                                        <ui:ColorPickerButton x:Name="CompTelemetryWarnPicker" ColorHex="#FF2A2A" ColorChanged="OnIndicatorPickerChanged"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Top Panel: Pomodoro Synced Controls -->
+                                            <DockPanel x:Name="CompTopPanel_Pomodoro" Visibility="Collapsed">
+                                                <Button x:Name="CompPomodoroToggleButton" DockPanel.Dock="Right" Content="开始专注"
+                                                        Padding="12,4" MinHeight="28" FontSize="12" Click="TogglePomodoro"/>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="专注时长" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <TextBox x:Name="CompPomodoroMinutesBox" Text="25" Width="54" MinHeight="26" Padding="6,2" MaxLength="3"
+                                                             TextChanged="OnCompPomodoroMinutesChanged"/>
+                                                    <TextBlock Text="分钟" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="5,0,12,0"/>
+                                                    <TextBlock x:Name="CompPomodoroStatusText" Text="未开始" FontSize="12.5" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- LAYER 3: CUSTOMIZABLE STATUS OVERLAYS (Synced with Dashboard) -->
+                                    <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="12,10" Margin="0,0,0,14">
+                                        <StackPanel>
+                                            <TextBlock Text="状态指示叠加层 (Layer 3 · 可完全自定义颜色、亮度与键位)" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                            <WrapPanel Margin="0,0,0,6">
+                                                <CheckBox x:Name="CompImeBox" Content="中英文输入法指示" IsChecked="True" Margin="0,0,18,6"
+                                                          Checked="OnCompLayer3ToggleChanged" Unchecked="OnCompLayer3ToggleChanged"/>
+                                                <CheckBox x:Name="CompCapsBox" Content="Caps Lock 指示" IsChecked="True" Margin="0,0,18,6"
+                                                          Checked="OnCompLayer3ToggleChanged" Unchecked="OnCompLayer3ToggleChanged"/>
+                                                <CheckBox x:Name="CompLowBatBox" Content="低电量呼吸报警" IsChecked="True" Margin="0,0,0,6"
+                                                          Checked="OnCompLayer3ToggleChanged" Unchecked="OnCompLayer3ToggleChanged"/>
+                                            </WrapPanel>
+
+                                            <Expander Header="展开自定义各状态指示灯颜色、键位与触发方式"
+                                                      Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12">
+                                                <StackPanel Margin="0,8,0,0">
+                                                    <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                        <TextBlock Text="输入法键位" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <ComboBox x:Name="IndImeKeyBox" Width="96" Margin="0,0,10,4" SelectionChanged="OnIndicatorOptionChanged"/>
+                                                        <TextBlock Text="中文" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                                                        <ui:ColorPickerButton x:Name="IndImeCnPicker" ColorHex="#30B2FF" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                        <TextBlock Text="英文" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                                                        <ui:ColorPickerButton x:Name="IndImeEnPicker" ColorHex="#E0E8F5" Margin="0,0,8,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                        <CheckBox x:Name="IndImeEnTransBox" Content="英文态透出底层不覆盖" FontSize="12" Margin="0,0,0,4"
+                                                                  Checked="OnIndicatorOptionChanged" Unchecked="OnIndicatorOptionChanged"/>
+                                                    </WrapPanel>
+                                                    <Grid Margin="0,0,0,8">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                        <TextBlock Text="输入法灯亮度" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                                                        <DockPanel Grid.Column="2">
+                                                            <TextBlock x:Name="IndImeBrightText" DockPanel.Dock="Right" Width="38" TextAlignment="Right" Style="{StaticResource CaptionTextStyle}" Text="100%"/>
+                                                            <Slider x:Name="IndImeBrightSlider" Minimum="20" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnIndicatorSliderChanged"/>
+                                                        </DockPanel>
+                                                    </Grid>
+                                                    <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
+                                                        <TextBlock Text="Caps 颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <ui:ColorPickerButton x:Name="IndCapsColorPicker" ColorHex="#FFA20C" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                        <CheckBox x:Name="IndCapsBreathBox" Content="Caps 呼吸闪烁" FontSize="12" Margin="0,0,16,4"
+                                                                  Checked="OnIndicatorOptionChanged" Unchecked="OnIndicatorOptionChanged"/>
+                                                        <TextBlock Text="Caps 亮度" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <Slider x:Name="IndCapsBrightSlider" Width="110" Minimum="20" Maximum="100" Value="100" TickFrequency="5" ValueChanged="OnIndicatorSliderChanged"/>
+                                                        <TextBlock x:Name="IndCapsBrightText" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="6,0,0,4" Text="100%"/>
+                                                    </WrapPanel>
+                                                    <WrapPanel VerticalAlignment="Center">
+                                                        <TextBlock Text="低电量键位" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <ComboBox x:Name="IndLowBatKeyBox" Width="92" Margin="0,0,10,4" SelectionChanged="OnIndicatorOptionChanged"/>
+                                                        <TextBlock Text="报警颜色" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <ui:ColorPickerButton x:Name="IndLowBatColorPicker" ColorHex="#FF4800" Margin="0,0,10,4" ColorChanged="OnIndicatorPickerChanged"/>
+                                                        <TextBlock Text="低电量阈值" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                                                        <Slider x:Name="IndLowBatThreshSlider" Width="100" Minimum="5" Maximum="50" Value="20" TickFrequency="5" ValueChanged="OnIndicatorSliderChanged"/>
+                                                        <TextBlock x:Name="IndLowBatThreshText" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="6,0,0,4" Text="20%"/>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                            </Expander>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Button x:Name="StartCompositeButton" Content="启动 / 切换多图层合成" Style="{StaticResource PrimaryButtonStyle}"
+                                            HorizontalAlignment="Left" Click="StartCompositeLighting" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== VIEW 2: MACROS (宏录制) ==================== -->
+            <Grid x:Name="ViewMacros" Visibility="Collapsed" Margin="26,20,26,56" MaxWidth="1120">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column: Macro Library -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="宏列表" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
+                            <Button DockPanel.Dock="Right" Content="+ 新建" Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="12,5" MinHeight="28" FontSize="12" Click="NewMacro"/>
+                        </DockPanel>
+
+                        <ListBox x:Name="MacroListBox" Grid.Row="1" DisplayMemberPath="Name"
+                                 SelectionChanged="MacroSelected" Margin="0,0,0,12"/>
+
+                        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="MacroNameBox" MaxLength="80" ToolTip="宏名称" Margin="0,0,6,0"/>
+                                <Button Grid.Column="1" Content="重命名" Padding="10,6" Click="RenameMacro"/>
+                            </Grid>
+                            <WrapPanel>
+                                <Button Content="导入 .mac" Padding="10,6" Click="ImportMacro" Margin="0,0,6,6"/>
+                                <Button Content="导出 .mac" Padding="10,6" Click="ExportMacro" Margin="0,0,6,6"/>
+                                <Button Content="删除" Style="{StaticResource DangerButtonStyle}" Padding="10,6" Click="RemoveMacro" Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <!-- Capacity Meter -->
+                        <Border Grid.Row="3" Style="{StaticResource SubtleCardBorderStyle}" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock x:Name="MacroUsageText" Text="连接键盘后读取板载宏容量"
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Typography.NumeralAlignment="Tabular"/>
+                                <Border Height="5" CornerRadius="2.5" Background="{DynamicResource ToggleTrackOffBrush}" Margin="0,7,0,0">
+                                    <Border x:Name="MacroUsageFill" HorizontalAlignment="Left" Width="0"
+                                            CornerRadius="2.5" Background="{DynamicResource AccentBrush}"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Right Column: Recorder, Steps & Onboard Binding -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Steps & Recorder Card -->
+                    <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Recording Toolbar -->
+                            <WrapPanel Grid.Row="0" Margin="0,0,0,12" VerticalAlignment="Center">
+                                <Button x:Name="MacroRecordButton" Content="开始录制" Style="{StaticResource PrimaryButtonStyle}"
+                                        Click="ToggleMacroRecord" Margin="0,0,12,6"/>
+                                <CheckBox x:Name="MacroGlobalRecord" Content="全局录制" IsChecked="True"
+                                          VerticalAlignment="Center" Margin="0,0,14,6"/>
+                                <CheckBox x:Name="MacroFixedDelay" Content="固定延时"
+                                          VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                <TextBox x:Name="MacroRecordDelayBox" Text="50" Width="62" MaxLength="5"
+                                         Margin="0,0,10,6" ToolTip="固定录制延时 (ms)"/>
+                                <TextBox x:Name="MacroCaptureBox" Text="在此区域输入，Esc 停止"
+                                         Width="200" Margin="0,0,0,6" IsReadOnly="True"
+                                         PreviewKeyDown="OnMacroKeyDown" PreviewKeyUp="OnMacroKeyUp"
+                                         PreviewMouseDown="OnMacroMouseDown" PreviewMouseUp="OnMacroMouseUp"/>
+                            </WrapPanel>
+
+                            <!-- Column Header -->
+                            <Grid Grid.Row="1" Margin="10,0,10,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="动作" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" Text="按键 / 移动距离" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="2" Text="延时 (ms)" Style="{StaticResource CaptionTextStyle}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <!-- Steps Timeline List -->
+                            <ListBox x:Name="MacroStepsView" Grid.Row="2" Margin="0,0,0,12"
+                                     SelectionChanged="MacroStepSelected" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="136"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="90"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Action}" FontWeight="Medium" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Button}" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Delay}" HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       Typography.NumeralAlignment="Tabular"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <!-- Inline Step Editor + Batch Tools & Text-to-Macro -->
+                            <StackPanel Grid.Row="3">
+                                <WrapPanel Margin="0,0,0,6">
+                                    <ComboBox x:Name="MacroActionBox" Width="122" DisplayMemberPath="Label"
+                                              SelectedValuePath="Id" SelectionChanged="MacroActionChanged" Margin="0,0,6,4"/>
+                                    <ComboBox x:Name="MacroButtonBox" Width="128" DisplayMemberPath="Label" Margin="0,0,6,4"/>
+                                    <TextBox x:Name="MacroAmountBox" Text="1" Width="62" MaxLength="3" Margin="0,0,6,4"
+                                             ToolTip="相对移动距离" Visibility="Collapsed"/>
+                                    <TextBox x:Name="MacroDelayBox" Text="50" Width="64" MaxLength="5" Margin="0,0,8,4"
+                                             ToolTip="延时，毫秒"/>
+                                    <Button Content="插入" Padding="10,6" Click="InsertMacroStep" Margin="0,0,5,4"/>
+                                    <Button Content="替换" Padding="10,6" Click="ReplaceMacroStep" Margin="0,0,5,4"/>
+                                    <Button Content="移除" Padding="10,6" Click="RemoveMacroStep" Margin="0,0,5,4"/>
+                                    <Button Content="↑" Padding="9,6" Click="MoveMacroStep" Tag="-1" Margin="0,0,5,4" ToolTip="上移"/>
+                                    <Button Content="↓" Padding="9,6" Click="MoveMacroStep" Tag="1" Margin="0,0,0,4" ToolTip="下移"/>
+                                </WrapPanel>
+                                <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="10,6">
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Text="文本转宏" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="MacroTextInputBox" Width="180" MinHeight="26" Padding="7,2" Margin="0,0,6,0"
+                                                 ToolTip="输入 ASCII 文本/指令（如邮箱、密码或命令行）"/>
+                                        <Button Content="生成步骤" Padding="9,4" MinHeight="26" FontSize="11.5" Click="GenerateMacroFromText" Margin="0,0,10,0"/>
+                                        <Button Content="延时 ×0.5" Style="{StaticResource GhostButtonStyle}" Padding="8,4" MinHeight="26" FontSize="11.5" Tag="0.5" Click="ScaleMacroDelays" Margin="0,0,4,0"/>
+                                        <Button Content="延时 ×1.5" Style="{StaticResource GhostButtonStyle}" Padding="8,4" MinHeight="26" FontSize="11.5" Tag="1.5" Click="ScaleMacroDelays" Margin="0,0,4,0"/>
+                                        <Button Content="统一延时" Style="{StaticResource GhostButtonStyle}" Padding="8,4" MinHeight="26" FontSize="11.5" Click="UniformMacroDelays" Margin="0,0,4,0"/>
+                                        <Button Content="清理鼠抖" Style="{StaticResource GhostButtonStyle}" Padding="8,4" MinHeight="26" FontSize="11.5" Click="CleanMacroMouseJitter"/>
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Onboard Binding Card -->
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="18,14">
+                        <StackPanel>
+                            <TextBlock Text="板载按键绑定" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,10"/>
+                            <WrapPanel VerticalAlignment="Center">
+                                <ComboBox x:Name="MacroTargetBox" Width="96" DisplayMemberPath="Label" Margin="0,0,8,4" ToolTip="绑定物理按键"/>
+                                <ComboBox x:Name="MacroLayerBox" Width="92" Margin="0,0,8,4" ToolTip="按键层"/>
+                                <ComboBox x:Name="MacroPlaybackBox" Width="136" Margin="0,0,8,4" ToolTip="触发播放方式"/>
+                                <TextBox x:Name="MacroRepeatBox" Text="2" Width="56" MaxLength="3" Margin="0,0,10,4" ToolTip="指定播放次数"/>
+                                <Button x:Name="ApplyMacrosButton" Content="仅写入宏库" Click="ApplyMacroLibrary"
+                                        IsEnabled="False" Margin="0,0,8,4"/>
+                                <Button x:Name="BindMacroButton" Content="绑定并写入" Style="{StaticResource PrimaryButtonStyle}"
+                                        Click="BindMacro" IsEnabled="False" Margin="0,0,0,4"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ==================== VIEW 3: SYSTEM (性能设置) ==================== -->
+            <ScrollViewer x:Name="ViewSystem" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="26,24,26,64" MaxWidth="740">
+                    <TextBlock Text="键盘行为与性能" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="调整 Rainy75 的硬件锁键、游戏模式与 USB 轮询回报率" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,18"/>
+
+                    <!-- Grouped Apple Settings Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,0,0,16">
+                        <StackPanel>
+                            <DockPanel Margin="20,16">
+                                <CheckBox x:Name="WindowsLockBox" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="锁定 Windows 键" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="游戏或全屏操作时禁用 Win 键，防止意外切出桌面" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,16">
+                                <CheckBox x:Name="SwapWasdBox" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="交换 WASD 与方向键" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="将方向键功能映射至 W / A / S / D，适合单手操作场景" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,16">
+                                <CheckBox x:Name="NKeyBox" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="全键无冲 (NKRO)" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="任意数量按键同时触发均独立响应，不丢键不冲突" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Polling Rate Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,18">
+                        <StackPanel>
+                            <TextBlock Text="USB 回报率" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,3"/>
+                            <TextBlock Text="更高的回报率带来更低的按键输入延迟" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,14"/>
+                            <Border Background="{DynamicResource SegmentTrackBrush}"
+                                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                                    CornerRadius="12" Padding="4">
+                                <Grid x:Name="PollingSegmentGrid">
+                                    <Border x:Name="PollingPillIndicator" HorizontalAlignment="Left" Width="150"
+                                            CornerRadius="8.5" Background="{DynamicResource SegmentPillBrush}"
+                                            Effect="{DynamicResource PillShadowEffect}" IsHitTestVisible="False">
+                                        <Border.RenderTransform>
+                                            <TranslateTransform x:Name="PollingPillTransform" X="0"/>
+                                        </Border.RenderTransform>
+                                    </Border>
+                                    <UniformGrid Columns="4">
+                                        <RadioButton x:Name="Poll1000" Content="1000 Hz · 1ms" GroupName="PollRate" Tag="0"
+                                                     Style="{StaticResource SegmentedTabStyle}" IsChecked="True" Checked="OnPollingSegmentChanged"/>
+                                        <RadioButton x:Name="Poll500" Content="500 Hz · 2ms" GroupName="PollRate" Tag="1"
+                                                     Style="{StaticResource SegmentedTabStyle}" Checked="OnPollingSegmentChanged"/>
+                                        <RadioButton x:Name="Poll250" Content="250 Hz · 4ms" GroupName="PollRate" Tag="2"
+                                                     Style="{StaticResource SegmentedTabStyle}" Checked="OnPollingSegmentChanged"/>
+                                        <RadioButton x:Name="Poll125" Content="125 Hz · 8ms" GroupName="PollRate" Tag="3"
+                                                     Style="{StaticResource SegmentedTabStyle}" Checked="OnPollingSegmentChanged"/>
+                                    </UniformGrid>
+                                </Grid>
+                            </Border>
+                            <ComboBox x:Name="PollingRateBox" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Smart Automation & Startup Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,0,0,18">
+                        <StackPanel>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="AutoStartBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="开机自动启动" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="登录 Windows 时自动运行 Rainy75 驱动（无需管理员权限）" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="StartMinimizedBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="自启动时静默隐藏到托盘" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="开机自启时不弹出主窗口，直接在后台托盘静默运行" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <ComboBox x:Name="CloseBehaviorBox" DockPanel.Dock="Right" Width="136"
+                                          VerticalAlignment="Center" SelectionChanged="OnCloseBehaviorChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="关闭主窗口时" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="选择点击右上角关闭按钮后是每次询问、最小化到托盘还是直接退出" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="LowBatteryAlertBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="无线低电量提醒 (≤ 20%)" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="2.4 GHz 无线电量偏低时弹出托盘提示，并在仪表盘模式下闪烁 Esc" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBox x:Name="IdleMinutesBox" Text="5" Width="46" MinHeight="28" Padding="6,2" MaxLength="3"
+                                             Margin="0,0,6,0" TextChanged="OnIdleMinutesChanged" ToolTip="无操作分钟数"/>
+                                    <TextBlock Text="分钟" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <CheckBox x:Name="IdleAutoOffBox" VerticalAlignment="Center"
+                                              Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="闲置自动熄灯省电" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="仪表盘灯效下键鼠无操作超时自动渐隐熄灯，唤醒瞬间恢复" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="NightEyeCareBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="夜间护眼暖光 (22:00 – 07:00)" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="深夜自动柔化仪表盘/合成器亮度并切换至暖琥珀护眼底色" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="FullBatteryAlertBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="无线充满电提醒 (100%)" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="无线充电达到 100% 时弹出一次托盘通知，保护电池寿命" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="GlobalHotkeysBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="全局系统快捷键（默认关闭）" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Ctrl+Alt+1~4 切配置档 · Ctrl+Alt+L 启停实时灯效 · Ctrl+Alt+N 护眼 · Ctrl+Alt+P 番茄钟"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="20,0"/>
+                            <DockPanel Margin="20,14">
+                                <CheckBox x:Name="SmartScenesBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="OnAppPrefsChanged" Unchecked="OnAppPrefsChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="智能场景联动（全屏自动切屏幕取色）" FontSize="14" FontWeight="SemiBold"/>
+                                    <TextBlock Text="检测到全屏游戏或视频时自动切至如影随行屏幕取色，退出全屏恢复先前的实时灯效"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Wireless Battery Curve & Runtime Estimation Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,18">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock x:Name="BatteryEstimateText" DockPanel.Dock="Right" Text="采样累计中"
+                                           Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"
+                                           Typography.NumeralAlignment="Tabular"/>
+                                <TextBlock Text="无线电量曲线（近 24 小时）" Style="{StaticResource SectionTitleStyle}"/>
+                            </DockPanel>
+                            <Border Style="{StaticResource SubtleCardBorderStyle}" Padding="10,8" Height="96">
+                                <Canvas x:Name="BatteryChartCanvas" ClipToBounds="True"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Firmware & Protocol Diagnostics Expander Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="16,12" Margin="0,0,0,18">
+                        <Expander Header="固件与协议只读诊断（握手摘要 / 39 字节硬件配置块）"
+                                  Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontWeight="SemiBold">
+                            <StackPanel Margin="0,10,0,0">
+                                <TextBlock x:Name="DiagSummaryText" Text="连接 Rainy75 后自动读取硬件状态与映射统计"
+                                           Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBox x:Name="DiagSettingsHexBox" IsReadOnly="True" FontFamily="Consolas" FontSize="11.5"
+                                         TextWrapping="Wrap" MinHeight="48" Text="等待读取 Settings[0..38]..."/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Action Bar -->
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="暂存设置" Click="StageSystem" Margin="0,0,8,0"/>
+                            <Button x:Name="ApplySystemButton" Content="写入功能设置" Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="ApplySystem" IsEnabled="False"/>
+                        </StackPanel>
+                        <Button Content="打开 Windows 键盘属性" Style="{StaticResource GhostButtonStyle}" Click="OpenWindowsKeyboard" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== VIEW 4: PROFILES (配置档) ==================== -->
+            <Grid x:Name="ViewProfiles" Visibility="Collapsed" Margin="26,20,26,56" MaxWidth="1120">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="360"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Card: Local Profiles Library -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="本地配置档" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Text="随时在多套键位、灯光与宏方案间切换" Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <ListBox x:Name="ProfileListBox" Grid.Row="1" DisplayMemberPath="Name"
+                                 SelectionChanged="ProfileSelected" Margin="0,0,0,12"/>
+
+                        <StackPanel Grid.Row="2">
+                            <TextBox x:Name="ProfileNameBox" MaxLength="80" ToolTip="配置名称" Margin="0,0,0,10"/>
+                            <WrapPanel>
+                                <Button Content="载入草稿" Style="{StaticResource PrimaryButtonStyle}" Click="LoadManagedProfile" Margin="0,0,6,6"/>
+                                <Button Content="保存为新配置" Click="AddManagedProfile" Margin="0,0,6,6"/>
+                                <Button Content="更新所选" Click="UpdateManagedProfile" Margin="0,0,6,6"/>
+                                <Button Content="复制" Click="DuplicateManagedProfile" Margin="0,0,6,6"/>
+                                <Button Content="删除" Style="{StaticResource DangerButtonStyle}" Click="DeleteManagedProfile" Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Right Column: Auto-Switch + Import/Export/Device Sync -->
+                <StackPanel Grid.Column="2">
+                    <!-- App Auto-Switch Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <CheckBox x:Name="AutoSwitchBox" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                          Checked="AutoSwitchChanged" Unchecked="AutoSwitchChanged"/>
+                                <StackPanel>
+                                    <TextBlock Text="前台应用自动切换" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Text="检测到关联程序进入前台时自动下发对应配置与实时灯效"
+                                               Style="{StaticResource CaptionTextStyle}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Border Style="{StaticResource SubtleCardBorderStyle}" Margin="0,0,0,12">
+                                <TextBlock x:Name="ProfileLinkText" Text="未关联应用" FontSize="12.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                            </Border>
+
+                            <WrapPanel>
+                                <Button Content="关联应用程序 (.exe)" Click="LinkManagedProfile" Margin="0,0,8,0"/>
+                                <Button Content="解除关联" Click="UnlinkManagedProfile"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Import / Export & Full Device Write Card -->
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="文件同步与整机写入" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,3"/>
+                            <TextBlock Text="兼容新版 .rainy75.json 与原厂驱动配置 JSON" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,14"/>
+
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="打开配置文件" Click="ImportProfile" Margin="0,0,8,8"/>
+                                <Button x:Name="ExportButton" Content="导出新版配置" Click="ExportProfile" Margin="0,0,8,8" IsEnabled="False"/>
+                                <Button x:Name="ExportOriginalButton" Content="导出原版 JSON" Click="ExportOriginalProfile" Margin="0,0,8,8" IsEnabled="False"/>
+                                <Button x:Name="UseDeviceButton" Content="读取设备当前配置" Click="UseDeviceProfile" Margin="0,0,8,8" IsEnabled="False"/>
+                                <Button x:Name="FactoryDraftButton" Content="建立原厂默认草稿" Click="CreateFactoryDraft" Margin="0,0,8,8" IsEnabled="False"/>
+                            </WrapPanel>
+
+                            <DockPanel>
+                                <Button x:Name="ApplyProfileButton" DockPanel.Dock="Right" Content="写入整个配置到键盘"
+                                        Style="{StaticResource PrimaryButtonStyle}" Click="ApplyProfile" IsEnabled="False"/>
+                                <TextBlock x:Name="VersionText" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- ==================== FLOATING SONNER-STYLE TOAST PILL ==================== -->
+            <Border x:Name="ToastPill"
+                    Visibility="Collapsed"
+                    Opacity="0"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,18"
+                    Padding="16,9"
+                    CornerRadius="999"
+                    Background="{DynamicResource ToastBgBrush}"
+                    BorderBrush="{DynamicResource ToastBorderBrush}"
+                    BorderThickness="1"
+                    Effect="{DynamicResource CardShadowEffect}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="ToastDot" Width="7.5" Height="7.5" Margin="0,0,9,0"
+                             Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FeedbackText" Text="" FontSize="13" FontWeight="Medium"
+                               Foreground="{DynamicResource ToastTextBrush}" MaxWidth="620" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Theme Cross-Fade Veil (eliminates harsh Light <-> Dark flash) -->
+        <Border x:Name="ThemeFadeVeil" Grid.RowSpan="2" Visibility="Collapsed" IsHitTestVisible="False"/>
+    </Grid>
+</Window>

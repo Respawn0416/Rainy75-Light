@@ -1,0 +1,7 @@
+/.tools/
+/release/
+/rainy75-promo/
+**/bin/
+**/obj/
+**/TestResults/
+**/node_modules/

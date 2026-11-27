@@ -1,0 +1,170 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Base Surfaces (Apple Light Frosted Acrylic — bright, airy, translucent glass) -->
+    <Color x:Key="AppBgColor">#CCF4F7FC</Color>
+    <Color x:Key="ThemeFadeColor">#F4F7FC</Color>
+    <Color x:Key="SurfaceColor">#D4FFFFFF</Color>
+    <Color x:Key="SurfaceBottomColor">#B8F8FAFE</Color>
+    <Color x:Key="SurfaceElevatedColor">#F2FAFCFF</Color>
+    <Color x:Key="SurfaceSubtleColor">#8CE7ECF5</Color>
+    <Color x:Key="SurfaceHoverColor">#B4DFE6F2</Color>
+    <Color x:Key="SurfacePressedColor">#CCD4DDEB</Color>
+    <Color x:Key="TitleBarColor">#99FFFFFF</Color>
+
+    <!-- Specular Glass Borders & Hairlines -->
+    <Color x:Key="BorderSubtleColor">#150F172A</Color>
+    <Color x:Key="BorderStrongColor">#240F172A</Color>
+    <Color x:Key="BorderHighlightColor">#F5FFFFFF</Color>
+
+    <!-- Typography (Crisp dark vibrancy ink over translucent light glass) -->
+    <Color x:Key="TextPrimaryColor">#12161F</Color>
+    <Color x:Key="TextSecondaryColor">#505A6B</Color>
+    <Color x:Key="TextTertiaryColor">#7F8A9C</Color>
+    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+    <!-- Accent & Semantic -->
+    <Color x:Key="AccentColor">#0071E3</Color>
+    <Color x:Key="AccentHoverColor">#0077ED</Color>
+    <Color x:Key="AccentPressedColor">#005BB8</Color>
+    <Color x:Key="AccentSoftColor">#1D0071E3</Color>
+    <Color x:Key="SuccessColor">#1E9E66</Color>
+    <Color x:Key="SuccessSoftColor">#1A1E9E66</Color>
+    <Color x:Key="WarningColor">#D97706</Color>
+    <Color x:Key="WarningSoftColor">#1AD97706</Color>
+    <Color x:Key="DangerColor">#DC2626</Color>
+    <Color x:Key="DangerSoftColor">#18DC2626</Color>
+    <Color x:Key="DangerHoverColor">#28DC2626</Color>
+
+    <!-- Segmented / Pill Acrylic Chrome -->
+    <Color x:Key="SegmentTrackColor">#75DCE3F0</Color>
+    <Color x:Key="SegmentPillColor">#F2FFFFFF</Color>
+    <Color x:Key="ToggleTrackOffColor">#B4C9D2E2</Color>
+    <Color x:Key="ToggleThumbColor">#FFFFFF</Color>
+
+    <!-- Keyboard Chassis (Frosted Pearl Anodized Silver Aluminum) -->
+    <Color x:Key="ChassisOuterTopColor">#E6F7F9FC</Color>
+    <Color x:Key="ChassisOuterBottomColor">#D2E5EBF5</Color>
+    <Color x:Key="ChassisPlateColor">#ACD3DBE8</Color>
+    <Color x:Key="KeycapBgColor">#FAFFFFFF</Color>
+    <Color x:Key="KeycapModBgColor">#E6EEF2F8</Color>
+    <Color x:Key="KeycapHoverBgColor">#FFFFFFFF</Color>
+    <Color x:Key="KeycapBorderColor">#1C0F172A</Color>
+    <Color x:Key="KeycapBottomEdgeColor">#C4CDDC</Color>
+    <Color x:Key="KeycapTextColor">#161B24</Color>
+    <Color x:Key="KeycapSubTextColor">#0071E3</Color>
+
+    <!-- Frosted Light Acrylic Toast -->
+    <Color x:Key="ToastBgColor">#EAFFFFFF</Color>
+    <Color x:Key="ToastTextColor">#141821</Color>
+    <Color x:Key="ToastBorderColor">#200F172A</Color>
+
+    <!-- Note: WPF DropShadowEffect ignores Color alpha; true lightness is controlled via Opacity below -->
+    <Color x:Key="ShadowColor">#1E293B</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}"/>
+    <SolidColorBrush x:Key="ThemeFadeBrush" Color="{StaticResource ThemeFadeColor}"/>
+
+    <!-- Frosted Acrylic Surface Sheen (subtle top light catch) -->
+    <LinearGradientBrush x:Key="SurfaceBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource SurfaceColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource SurfaceBottomColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Specular Glass Card Border (luminous white top light-catch -> delicate cool hairline) -->
+    <LinearGradientBrush x:Key="CardBorderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource BorderHighlightColor}" Offset="0"/>
+        <GradientStop Color="#99FFFFFF" Offset="0.25"/>
+        <GradientStop Color="{StaticResource BorderSubtleColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Soft Luminous Atmospheric Diffusion Layer (visible glass refraction in Light mode) -->
+    <DrawingBrush x:Key="AmbientGlassLayerBrush" Stretch="Fill" TileMode="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,1200,800"/>
+                    </GeometryDrawing.Geometry>
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center="0.12,0.10" GradientOrigin="0.12,0.10" RadiusX="0.54" RadiusY="0.54">
+                            <GradientStop Color="#3684CAFF" Offset="0"/>
+                            <GradientStop Color="#0084CAFF" Offset="1"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,1200,800"/>
+                    </GeometryDrawing.Geometry>
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center="0.88,0.16" GradientOrigin="0.88,0.16" RadiusX="0.50" RadiusY="0.50">
+                            <GradientStop Color="#2AC0B0FF" Offset="0"/>
+                            <GradientStop Color="#00C0B0FF" Offset="1"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,1200,800"/>
+                    </GeometryDrawing.Geometry>
+                    <GeometryDrawing.Brush>
+                        <RadialGradientBrush Center="0.50,0.92" GradientOrigin="0.50,0.92" RadiusX="0.58" RadiusY="0.48">
+                            <GradientStop Color="#2480E6D6" Offset="0"/>
+                            <GradientStop Color="#0080E6D6" Offset="1"/>
+                        </RadialGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="{StaticResource SurfaceSubtleColor}"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}"/>
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="{StaticResource SurfacePressedColor}"/>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="{StaticResource TitleBarColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+    <SolidColorBrush x:Key="BorderHighlightBrush" Color="{StaticResource BorderHighlightColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}"/>
+    <SolidColorBrush x:Key="SegmentTrackBrush" Color="{StaticResource SegmentTrackColor}"/>
+    <SolidColorBrush x:Key="SegmentPillBrush" Color="{StaticResource SegmentPillColor}"/>
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="{StaticResource ToggleTrackOffColor}"/>
+    <SolidColorBrush x:Key="ToggleThumbBrush" Color="{StaticResource ToggleThumbColor}"/>
+    <SolidColorBrush x:Key="ChassisPlateBrush" Color="{StaticResource ChassisPlateColor}"/>
+    <SolidColorBrush x:Key="KeycapBgBrush" Color="{StaticResource KeycapBgColor}"/>
+    <SolidColorBrush x:Key="KeycapModBgBrush" Color="{StaticResource KeycapModBgColor}"/>
+    <SolidColorBrush x:Key="KeycapHoverBgBrush" Color="{StaticResource KeycapHoverBgColor}"/>
+    <SolidColorBrush x:Key="KeycapBorderBrush" Color="{StaticResource KeycapBorderColor}"/>
+    <SolidColorBrush x:Key="KeycapBottomEdgeBrush" Color="{StaticResource KeycapBottomEdgeColor}"/>
+    <SolidColorBrush x:Key="KeycapTextBrush" Color="{StaticResource KeycapTextColor}"/>
+    <SolidColorBrush x:Key="KeycapSubTextBrush" Color="{StaticResource KeycapSubTextColor}"/>
+    <SolidColorBrush x:Key="ToastBgBrush" Color="{StaticResource ToastBgColor}"/>
+    <SolidColorBrush x:Key="ToastTextBrush" Color="{StaticResource ToastTextColor}"/>
+    <SolidColorBrush x:Key="ToastBorderBrush" Color="{StaticResource ToastBorderColor}"/>
+
+    <LinearGradientBrush x:Key="ChassisOuterBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource ChassisOuterTopColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource ChassisOuterBottomColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Ultra-Light Whisper Elevation (Opacity 0.05-0.08: zero dark muddy halos!) -->
+    <DropShadowEffect x:Key="CardShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="0.06"/>
+    <DropShadowEffect x:Key="PillShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="6" ShadowDepth="1" Direction="270" Opacity="0.06"/>
+    <DropShadowEffect x:Key="ChassisShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="16" ShadowDepth="3" Direction="270" Opacity="0.08"/>
+</ResourceDictionary>

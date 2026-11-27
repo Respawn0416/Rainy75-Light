@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Rainy75</AssemblyName>
+    <StartupObject>Rainy75.App.Program</StartupObject>
+    <Version>2.0.0</Version>
+    <InformationalVersion>2.0.0 开发版</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LightingProbe" />
+    <InternalsVisibleTo Include="Rainy75.Lighting.Tests" />
+    <ProjectReference Include="../Rainy75.Core/Rainy75.Core.csproj" />
+  </ItemGroup>
+</Project>

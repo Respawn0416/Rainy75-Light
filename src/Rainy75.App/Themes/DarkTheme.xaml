@@ -1,0 +1,118 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Base Surfaces (Apple Matte Dark Studio — RGB Focal Point) -->
+    <Color x:Key="AppBgColor">#0C0F14</Color>
+    <Color x:Key="SurfaceColor">#151A22</Color>
+    <Color x:Key="SurfaceElevatedColor">#1C222D</Color>
+    <Color x:Key="SurfaceSubtleColor">#1E2530</Color>
+    <Color x:Key="SurfaceHoverColor">#262E3C</Color>
+    <Color x:Key="SurfacePressedColor">#2E3747</Color>
+    <Color x:Key="TitleBarColor">#EB12161D</Color>
+
+    <!-- Borders & Hairlines -->
+    <Color x:Key="BorderSubtleColor">#16FFFFFF</Color>
+    <Color x:Key="BorderStrongColor">#28FFFFFF</Color>
+    <Color x:Key="BorderHighlightColor">#20FFFFFF</Color>
+
+    <!-- Typography -->
+    <Color x:Key="TextPrimaryColor">#F2F5FA</Color>
+    <Color x:Key="TextSecondaryColor">#99A3B3</Color>
+    <Color x:Key="TextTertiaryColor">#6B7485</Color>
+    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+    <!-- Accent & Semantic -->
+    <Color x:Key="AccentColor">#2F8EFF</Color>
+    <Color x:Key="AccentHoverColor">#4A9EFF</Color>
+    <Color x:Key="AccentPressedColor">#1D79EB</Color>
+    <Color x:Key="AccentSoftColor">#242F8EFF</Color>
+    <Color x:Key="SuccessColor">#30D158</Color>
+    <Color x:Key="SuccessSoftColor">#2230D158</Color>
+    <Color x:Key="WarningColor">#FF9F0A</Color>
+    <Color x:Key="WarningSoftColor">#22FF9F0A</Color>
+    <Color x:Key="DangerColor">#FF453A</Color>
+    <Color x:Key="DangerSoftColor">#22FF453A</Color>
+    <Color x:Key="DangerHoverColor">#34FF453A</Color>
+
+    <!-- Segmented / Pill Chrome -->
+    <Color x:Key="SegmentTrackColor">#1A202A</Color>
+    <Color x:Key="SegmentPillColor">#283140</Color>
+    <Color x:Key="ToggleTrackOffColor">#333C4B</Color>
+    <Color x:Key="ToggleThumbColor">#F7F9FC</Color>
+
+    <!-- Keyboard Chassis (Anodized Space-Gray Aluminum) -->
+    <Color x:Key="ChassisOuterTopColor">#202631</Color>
+    <Color x:Key="ChassisOuterBottomColor">#141820</Color>
+    <Color x:Key="ChassisPlateColor">#0D1016</Color>
+    <Color x:Key="KeycapBgColor">#232A35</Color>
+    <Color x:Key="KeycapModBgColor">#1B212B</Color>
+    <Color x:Key="KeycapHoverBgColor">#2C3544</Color>
+    <Color x:Key="KeycapBorderColor">#22FFFFFF</Color>
+    <Color x:Key="KeycapBottomEdgeColor">#11151C</Color>
+    <Color x:Key="KeycapTextColor">#ECF1F8</Color>
+    <Color x:Key="KeycapSubTextColor">#5AB0FF</Color>
+
+    <!-- Toast -->
+    <Color x:Key="ToastBgColor">#F2242B37</Color>
+    <Color x:Key="ToastTextColor">#F5F8FC</Color>
+    <Color x:Key="ToastBorderColor">#2CFFFFFF</Color>
+
+    <!-- Shadow -->
+    <Color x:Key="ShadowColor">#70000000</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="AppBgBrush" Color="{StaticResource AppBgColor}"/>
+    <SolidColorBrush x:Key="ThemeFadeBrush" Color="{StaticResource AppBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <LinearGradientBrush x:Key="CardBorderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#22FFFFFF" Offset="0"/>
+        <GradientStop Color="{StaticResource BorderSubtleColor}" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AmbientGlassLayerBrush" Color="Transparent"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="{StaticResource SurfaceSubtleColor}"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}"/>
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="{StaticResource SurfacePressedColor}"/>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="{StaticResource TitleBarColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+    <SolidColorBrush x:Key="BorderHighlightBrush" Color="{StaticResource BorderHighlightColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}"/>
+    <SolidColorBrush x:Key="SegmentTrackBrush" Color="{StaticResource SegmentTrackColor}"/>
+    <SolidColorBrush x:Key="SegmentPillBrush" Color="{StaticResource SegmentPillColor}"/>
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="{StaticResource ToggleTrackOffColor}"/>
+    <SolidColorBrush x:Key="ToggleThumbBrush" Color="{StaticResource ToggleThumbColor}"/>
+    <SolidColorBrush x:Key="ChassisPlateBrush" Color="{StaticResource ChassisPlateColor}"/>
+    <SolidColorBrush x:Key="KeycapBgBrush" Color="{StaticResource KeycapBgColor}"/>
+    <SolidColorBrush x:Key="KeycapModBgBrush" Color="{StaticResource KeycapModBgColor}"/>
+    <SolidColorBrush x:Key="KeycapHoverBgBrush" Color="{StaticResource KeycapHoverBgColor}"/>
+    <SolidColorBrush x:Key="KeycapBorderBrush" Color="{StaticResource KeycapBorderColor}"/>
+    <SolidColorBrush x:Key="KeycapBottomEdgeBrush" Color="{StaticResource KeycapBottomEdgeColor}"/>
+    <SolidColorBrush x:Key="KeycapTextBrush" Color="{StaticResource KeycapTextColor}"/>
+    <SolidColorBrush x:Key="KeycapSubTextBrush" Color="{StaticResource KeycapSubTextColor}"/>
+    <SolidColorBrush x:Key="ToastBgBrush" Color="{StaticResource ToastBgColor}"/>
+    <SolidColorBrush x:Key="ToastTextBrush" Color="{StaticResource ToastTextColor}"/>
+    <SolidColorBrush x:Key="ToastBorderBrush" Color="{StaticResource ToastBorderColor}"/>
+
+    <LinearGradientBrush x:Key="ChassisOuterBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource ChassisOuterTopColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource ChassisOuterBottomColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="CardShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.7"/>
+    <DropShadowEffect x:Key="PillShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="0.6"/>
+    <DropShadowEffect x:Key="ChassisShadowEffect" Color="{StaticResource ShadowColor}" BlurRadius="34" ShadowDepth="10" Direction="270" Opacity="0.85"/>
+</ResourceDictionary>
